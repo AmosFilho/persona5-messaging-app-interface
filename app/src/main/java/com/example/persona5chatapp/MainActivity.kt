@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
@@ -243,7 +244,7 @@ fun App(modifier: Modifier) {
     val viewModel = viewModel<MainActivityViewModel>()
     val uiState by viewModel.uiState.collectAsState()
 
-    /*
+
     //Testar se dá pra retirar
     LaunchedEffect(uiState.entries) {
         // Garante nova recomposição depois da atualização das coords
@@ -251,7 +252,7 @@ fun App(modifier: Modifier) {
             .collect {
                 // apenas consumir já força recomposição
             }
-    }*/
+    }
     val density = LocalDensity.current
     val avatarSize = with(density) { Size(64.dp.toPx(), 64.dp.toPx()) } // avatar 64.dp
 
